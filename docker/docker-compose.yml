@@ -1,7 +1,7 @@
 services:
   ry-mysql:
     platform: linux/x86_64
-    container_name: ry-mysql
+    container_name: ${COMPOSE_PROJECT_NAME:-ry}-mysql
     build:
       context: ./mysql
       dockerfile: dockerfile
@@ -23,7 +23,7 @@ services:
       MYSQL_DATABASE: 'ry-vue'
       MYSQL_ROOT_PASSWORD: password
   ry-redis:
-    container_name: ry-redis
+    container_name: ${COMPOSE_PROJECT_NAME:-ry}-redis
     image: redis
     ports:
       - "6379:6379"
@@ -33,7 +33,7 @@ services:
       - ./redis/data:/data
     command: redis-server /home/redis/redis.conf
   ry-server:
-    container_name: ry-server
+    container_name: ${COMPOSE_PROJECT_NAME:-ry}-server
     build:
       context: ./server
       dockerfile: dockerfile
@@ -51,7 +51,7 @@ services:
       - ry-redis
       - ry-mysql
   ry-ui:
-    container_name: ry-ui
+    container_name: ${COMPOSE_PROJECT_NAME:-ry}-ui
     build:
       context: ./ui
       dockerfile: dockerfile

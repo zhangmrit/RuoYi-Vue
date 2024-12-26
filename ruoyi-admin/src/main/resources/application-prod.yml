@@ -1,3 +1,5 @@
+ruoyi:
+    profile: /home/uploadPath
 # 数据源配置
 spring:
     redis:
