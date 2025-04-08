@@ -297,7 +297,8 @@ export default {
     },
     /** 详情按钮操作 */
     handleDetail(row) {
-      this.$refs.${businessName}Detail.handleDetail(row);
+      const ${pkColumn.javaField} = row.${pkColumn.javaField} || this.ids
+      this.$refs.${businessName}Detail.handleDetail(${pkColumn.javaField});
     },
     // 多选框选中数据
     handleSelectionChange(selection) {
@@ -352,11 +353,9 @@ export default {
     handleExport() {
       const queryParams = this.queryParams;
       this.#[[$modal]]#.confirm('是否确认导出所有${functionName}数据项？').then(() => {
-        this.exportLoading = true;
-        return export${BusinessName}(queryParams);
-      }).then(response => {
-        this.#[[$download]]#.name(response.msg);
-        this.exportLoading = false;
+        this.download('${baseUrl}/export', {
+        ...queryParams
+        }, `${className}_#[[${new Date().getTime()}]]#.xlsx`)
       }).catch(() => {});
     }
   }

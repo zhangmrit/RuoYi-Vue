@@ -116,9 +116,8 @@ export default {
 #end
     },
     /** 修改按钮操作 */
-    handleDetail(row) {
+    handleDetail(${pkColumn.javaField}) {
       this.reset();
-      const ${pkColumn.javaField} = row.${pkColumn.javaField} || this.ids
       get${BusinessName}(${pkColumn.javaField}).then(response => {
         this.form = response.data;
 #foreach ($column in $columns)
