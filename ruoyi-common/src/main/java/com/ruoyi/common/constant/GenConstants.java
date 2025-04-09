@@ -88,6 +88,9 @@ public class GenConstants
     /** 富文本控件 */
     public static final String   HTML_EDITOR          = "editor";
 
+    /** 开关 */
+    public static final String   HTML_SWITCH          = "switch";
+
     /** 字符串类型 */
     public static final String   TYPE_STRING          = "String";
 

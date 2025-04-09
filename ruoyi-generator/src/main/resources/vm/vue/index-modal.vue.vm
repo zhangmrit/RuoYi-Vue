@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="88px">
+    <el-form :model="queryParams" ref="queryForm" :inline="true" v-show="showSearch" label-width="110px">
 #foreach($column in $columns)
 #if($column.query)
 #set($dictType=$column.dictType)
@@ -355,7 +355,7 @@ export default {
       this.#[[$modal]]#.confirm('是否确认导出所有${functionName}数据项？').then(() => {
         this.download('${baseUrl}/export', {
         ...queryParams
-        }, `${className}_#[[${new Date().getTime()}]]#.xlsx`)
+        }, `${functionName}_#[[${new Date().getTime()}]]#.xlsx`)
       }).catch(() => {});
     }
   }

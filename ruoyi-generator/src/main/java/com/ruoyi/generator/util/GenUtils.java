@@ -130,6 +130,11 @@ public class GenUtils
         {
             column.setHtmlType(GenConstants.HTML_EDITOR);
         }
+        // 内容字段设置开关
+        else if (StringUtils.endsWithIgnoreCase(columnName, "enable"))
+        {
+            column.setHtmlType(GenConstants.HTML_SWITCH);
+        }
     }
 
     /**
