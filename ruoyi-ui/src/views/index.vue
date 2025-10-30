@@ -1077,7 +1077,7 @@
           </div>
           <div class="body">
             <img
-              src="https://oscimg.oschina.net/oscnet/up-d6695f82666e5018f715c41cb7ee60d3b73.png"
+              src="https://s21.ax1x.com/2025/10/30/pVzPuj0.png"
               alt="donate"
               width="100%"
             />
