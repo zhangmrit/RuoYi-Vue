@@ -44,6 +44,7 @@ services:
       - ./logs/server:/home/logs
     environment:
       SPRING_PROFILES_ACTIVE: prod
+      TZ: Asia/Shanghai
     restart: always
     depends_on:
       - ry-redis
