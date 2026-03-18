@@ -2,7 +2,9 @@ package com.ruoyi.common.core.domain;
 
 import java.util.HashMap;
 import java.util.Objects;
+
 import com.ruoyi.common.constant.HttpStatus;
+import com.ruoyi.common.context.HttpContextHolder;
 import com.ruoyi.common.utils.StringUtils;
 
 /**
@@ -12,16 +14,25 @@ import com.ruoyi.common.utils.StringUtils;
  */
 public class AjaxResult extends HashMap<String, Object>
 {
-    private static final long serialVersionUID = 1L;
+    private static final long  serialVersionUID = 1L;
 
     /** 状态码 */
-    public static final String CODE_TAG = "code";
+    public static final String CODE_TAG         = "code";
 
     /** 返回内容 */
-    public static final String MSG_TAG = "msg";
+    public static final String MSG_TAG          = "msg";
 
     /** 数据对象 */
-    public static final String DATA_TAG = "data";
+    public static final String DATA_TAG         = "data";
+
+    /** 集合数据对象 */
+    public static final String ROWS_TAG         = "rows";
+
+    /** uuid */
+    public static final String UUID_TAG         = "uuid";
+
+    /** 时间戳 */
+    public static final String TIME_TAG         = "timestamp";
 
     /**
      * 初始化一个新创建的 AjaxResult 对象，使其表示一个空消息。
@@ -53,6 +64,8 @@ public class AjaxResult extends HashMap<String, Object>
     {
         super.put(CODE_TAG, code);
         super.put(MSG_TAG, msg);
+        super.put(UUID_TAG, HttpContextHolder.getUUID());
+        super.put(TIME_TAG, System.currentTimeMillis());
         if (StringUtils.isNotNull(data))
         {
             super.put(DATA_TAG, data);

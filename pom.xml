@@ -34,6 +34,7 @@
         <hutool.version>5.8.44</hutool.version>
         <mybatis-plus.version>3.5.16</mybatis-plus.version>
         <guava.version>33.5.0-jre</guava.version>
+        <ttl.version>2.14.5</ttl.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -208,6 +209,12 @@
 				<artifactId>guava</artifactId>
 				<version>${guava.version}</version>
 			</dependency>
+
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>transmittable-thread-local</artifactId>
+                <version>${ttl.version}</version>
+            </dependency>
 
 
 		</dependencies>

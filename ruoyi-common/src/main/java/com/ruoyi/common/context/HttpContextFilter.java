@@ -24,7 +24,9 @@ public class HttpContextFilter extends OncePerRequestFilter
     {
         try
         {
-            TraceIdUtil.setTraceIdIfAbsent();
+            HttpContextHolder.setHttpLog(request);
+            TraceIdUtil.setTraceId(HttpContextHolder.getUUID());
+            // TraceIdUtil.setTraceIdIfAbsent();
             filterChain.doFilter(request, response);
         }
         finally
