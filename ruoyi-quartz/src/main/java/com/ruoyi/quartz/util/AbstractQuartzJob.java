@@ -81,27 +81,26 @@ public abstract class AbstractQuartzJob implements Job
     {
         Date startTime = threadLocal.get();
         threadLocal.remove();
+
         final SysJobLog sysJobLog = new SysJobLog();
         sysJobLog.setJobName(sysJob.getJobName());
         sysJobLog.setJobGroup(sysJob.getJobGroup());
         sysJobLog.setInvokeTarget(sysJob.getInvokeTarget());
         sysJobLog.setStartTime(startTime);
-        sysJobLog.setStopTime(new Date());
-        long runMs = sysJobLog.getStopTime().getTime()
-                - sysJobLog.getStartTime().getTime();
-        sysJobLog.setJobMessage(
-                sysJobLog.getJobName() + " 总共耗时：" + runMs + "毫秒");
+        sysJobLog.setEndTime(new Date());
+        long runMs = sysJobLog.getEndTime().getTime() - sysJobLog.getStartTime().getTime();
+        sysJobLog.setJobMessage(sysJobLog.getJobName() + " 总共耗时：" + runMs + "毫秒");
         if (e != null)
         {
             sysJobLog.setStatus(Constants.FAIL);
-            String errorMsg = StringUtils
-                    .substring(ExceptionUtil.getExceptionMessage(e), 0, 2000);
+            String errorMsg = StringUtils.substring(ExceptionUtil.getExceptionMessage(e), 0, 2000);
             sysJobLog.setExceptionInfo(errorMsg);
         }
         else
         {
             sysJobLog.setStatus(Constants.SUCCESS);
         }
+
         // 写入数据库当中
         SpringUtils.getBean(ISysJobLogService.class).addJobLog(sysJobLog);
     }
@@ -113,6 +112,5 @@ public abstract class AbstractQuartzJob implements Job
      * @param sysJob 系统计划任务
      * @throws Exception 执行过程中的异常
      */
-    protected abstract void doExecute(JobExecutionContext context,
-            SysJob sysJob) throws Exception;
+    protected abstract void doExecute(JobExecutionContext context, SysJob sysJob) throws Exception;
 }
