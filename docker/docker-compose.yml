@@ -29,9 +29,9 @@ services:
       - "6379:6379"
     restart: always
     volumes:
-      - ./redis/conf/redis.conf:/home/redis/redis.conf
+      - ./redis/conf/redis.conf:/app/redis.conf
       - ./redis/data:/data
-    command: redis-server /home/redis/redis.conf
+    command: redis-server /app/redis.conf
   ry-server:
     container_name: ${COMPOSE_PROJECT_NAME:-ry}-server
     build:
@@ -40,8 +40,8 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./upload:/home/uploadPath
-      - ./logs/server:/home/logs
+      - ./upload:/app/uploadPath
+      - ./logs/server:/app/logs
     environment:
       SPRING_PROFILES_ACTIVE: prod
       TZ: Asia/Shanghai
