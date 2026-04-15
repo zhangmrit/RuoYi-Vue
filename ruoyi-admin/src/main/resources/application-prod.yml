@@ -2,8 +2,9 @@ ruoyi:
     profile: /home/uploadPath
 # 数据源配置
 spring:
-    redis:
-        host: ry-redis
+    data:
+        redis:
+            host: ry-redis
     datasource:
         type: com.alibaba.druid.pool.DruidDataSource
         driverClassName: com.mysql.cj.jdbc.Driver
