@@ -3,16 +3,17 @@ package com.ruoyi.framework.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
-
 import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.BlockAttackInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.ruoyi.common.extension.MpSqlInjector;
-
 import lombok.AllArgsConstructor;
 
+/**
+ * @author wind
+ */
 @AllArgsConstructor
 @EnableTransactionManagement(proxyTargetClass = true)
 @Configuration
@@ -50,7 +51,7 @@ public class MybatisPlusConfig
 
     /**
      * 分页插件，自动识别数据库类型
-     * https://baomidou.com/guide/interceptor-pagination.html
+     * https://baomidou.com/plugins/pagination
      */
     public PaginationInnerInterceptor paginationInnerInterceptor()
     {
@@ -64,7 +65,7 @@ public class MybatisPlusConfig
 
     /**
      * 乐观锁插件
-     * https://baomidou.com/guide/interceptor-optimistic-locker.html
+     * https://baomidou.com/plugins/optimistic-locker
      */
     public OptimisticLockerInnerInterceptor optimisticLockerInnerInterceptor()
     {
@@ -73,7 +74,7 @@ public class MybatisPlusConfig
 
     /**
      * 如果是对全表的删除或更新操作，就会终止该操作
-     * https://baomidou.com/guide/interceptor-block-attack.html
+     * https://baomidou.com/plugins/block-attack
      */
     public BlockAttackInnerInterceptor blockAttackInnerInterceptor()
     {
@@ -88,7 +89,7 @@ public class MybatisPlusConfig
     // }
     /**
      * 自定义主键策略
-     * https://baomidou.com/guide/id-generator.html
+     * https://baomidou.com/guides/id-generator
      */
     // @Bean
     // public IdentifierGenerator idGenerator() {
@@ -96,7 +97,7 @@ public class MybatisPlusConfig
     // }
     /**
      * 元对象字段填充控制器
-     * https://baomidou.com/guide/auto-fill-metainfo.html
+     * https://baomidou.com/guides/auto-fill-field
      */
     // @Bean
     // public MetaObjectHandler metaObjectHandler() {
@@ -104,7 +105,7 @@ public class MybatisPlusConfig
     // }
     /**
      * sql注入器配置
-     * https://baomidou.com/guide/sql-injector.html
+     * https://baomidou.com/guides/sql-injector
      */
     // @Bean
     // public ISqlInjector sqlInjector() {
