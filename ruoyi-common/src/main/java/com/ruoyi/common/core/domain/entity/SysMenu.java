@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -154,6 +155,7 @@ public class SysMenu extends BaseEntity
         this.query = query;
     }
 
+    @Size(min = 0, max = 50, message = "路由名称长度不能超过50个字符")
     public String getRouteName()
     {
         return routeName;
@@ -216,6 +218,7 @@ public class SysMenu extends BaseEntity
     }
 
     @Size(min = 0, max = 100, message = "权限标识长度不能超过100个字符")
+    @Pattern(regexp = "^[a-zA-Z0-9:_|-]*$", message = "权限标识只能包含字母、数字、冒号、下划线和横竖线")
     public String getPerms()
     {
         return perms;
