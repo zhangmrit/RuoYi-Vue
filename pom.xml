@@ -24,16 +24,16 @@
         <yauaa.version>7.32.0</yauaa.version>
         <swagger.version>3.0.0</swagger.version>
         <kaptcha.version>2.3.3</kaptcha.version>
-        <pagehelper.boot.version>1.4.7</pagehelper.boot.version>
+        <pagehelper.boot.version>4.1.1</pagehelper.boot.version>
         <fastjson.version>2.0.66</fastjson.version>
         <oshi.version>7.7.3</oshi.version>
         <commons.io.version>2.22.0</commons.io.version>
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.13.0</jwt.version>
-        <hutool.version>5.8.47</hutool.version>
-        <mybatis-plus.version>3.5.17</mybatis-plus.version>
-        <guava.version>33.7.1-jre</guava.version>
+        <hutool.version>5.8.48</hutool.version>
+        <mybatis-plus.version>3.5.19</mybatis-plus.version>
+        <guava.version>33.8.0-jre</guava.version>
         <log4j2.version>2.16.0</log4j2.version>
         <!-- override dependency version -->
         <tomcat.version>9.0.112</tomcat.version>
